@@ -1,0 +1,187 @@
+Data Dictionary for files in the `QAQCd_monthly_byType` directory  
+
+*******************************
+*******************************
+
+SWMP_monthlyMET.csv and .RData
+-------------------------------
+Meteorological data, aggregated by month from 15-minute instrument readings, across 37 stations
+6909 rows, 54 columns
+-------------------------------
+Variables and definitions:  
+-  station: Character. 8-letter station code. First 3 letters represent the individual Reserve; next two letters identify the station within the reserve; last three letters are "met" to denote meteorological data.    
+-  year: Integer. 4-digit year (e.g. "2002").     
+-  month: Integer. Numeric month (e.g. "1" for January).     
+-  atemp_nValid: Integer. Count of air temperature readings within the month that were valid (not rejected due to QA/QC).  
+-  atemp_min: Numeric. Units: degrees Celsius. Minimum of accepted air temperature readings within the month.
+-  atemp_median: Numeric. Units: degrees Celsius. Median of accepted air temperature readings within the month.
+-  atemp_max: Numeric. Units: degrees Celsius. Maximum of accepted air temperature readings within the month.
+-  atemp_mean: Numeric. Units: degrees Celsius. Arithmetic mean of accepted air temperature readings within the month.
+-  atemp_sd: Numeric. Units: degrees Celsius. Standard deviation of accepted air temperature readings within the month.
+-  atemp_iqr: Numeric. Units: degrees Celsius. Interquartile range of accepted air temperature readings within the month.
+-  rh_nValid: Integer. Count of relative humidity readings within the month that were valid (not rejected due to QA/QC).
+-  rh_min: Numeric. Units: percent saturation (%). Minimum of accepted relative humidity readings within the month.
+-  rh_median: Numeric. Units: percent saturation (%). Median of accepted relative humidity readings within the month.
+-  rh_max: Numeric. Units: percent saturation (%). Maximum of accepted relative humidity readings within the month.
+-  rh_mean: Numeric. Units: percent saturation (%). Arithmetic mean of accepted relative humidity readings within the month.
+-  rh_sd: Numeric. Units: percent saturation (%). Standard deviation of accepted relative humidity readings within the month.
+-  rh_iqr: Numeric. Units: percent saturation (%). Interquartile range of accepted relative humidity readings within the month.
+-  bp_nValid: Integer. Count of barometric pressure readings within the month that were valid (not rejected due to QA/QC).
+-  bp_min: Numeric. Units: millibars (mb). Minimum of accepted barometric pressure readings within the month.
+-  bp_median: Numeric. Units: millibars (mb). Median of accepted barometric pressure readings within the month.
+-  bp_max: Numeric. Units: millibars (mb). Maximum of accepted barometric pressure readings within the month.
+-  bp_mean: Numeric. Units: millibars (mb). Arithmetic mean of accepted barometric pressure readings within the month.
+-  bp_sd: Numeric. Units: millibars (mb). Standard deviation of accepted barometric pressure readings within the month.
+-  bp_iqr: Numeric. Units: millibars (mb). Interquartile range of accepted barometric pressure readings within the month.
+-  wspd_nValid: Integer. Count of wind speed readings within the month that were valid (not rejected due to QA/QC). 15-minute wind speed readings are the average of 5-second scans within the 15-minute window. All variables labeled 'wspd' are aggregations of these 15-minute average readings.  
+-  wspd_min: Numeric. Units: meters per second (m/s). Minimum of accepted wind speed readings within the month.
+-  wspd_median: Numeric. Units: meters per second (m/s). Median of accepted wind speed readings within the month.
+-  wspd_max: Numeric. Units: meters per second (m/s). Maximum of accepted wind speed readings within the month.
+-  wspd_mean: Numeric. Units: meters per second (m/s). Arithmetic mean of accepted wind speed readings within the month.
+-  wspd_sd: Numeric. Units: meters per second (m/s). Standard deviation of accepted wind speed readings within the month.
+-  wspd_iqr: Numeric. Units: meters per second (m/s). Interquartile range of accepted wind speed readings within the month.
+-  maxwspd_nValid: Integer. Count of 'max' wind speed readings within the month that were valid (not rejected due to QA/QC). 15-minute wind speed readings are the average of 5-second scans within the 15-minute window. Max wind speed is the maximum 5-second reading within the 15-minute window. All variables labeled 'maxwspd' are aggregations of these 15-minute maxima.  
+-  maxwspd_min: Numeric. Units: meters per second (m/s). Minimum of accepted max wind speed readings within the month.
+-  maxwspd_median: Numeric. Units: meters per second (m/s). Median of accepted max wind speed readings within the month.
+-  maxwspd_max: Numeric. Units: meters per second (m/s). Maximum of accepted max wind speed readings within the month.
+-  maxwspd_mean: Numeric. Units: meters per second (m/s). Arithmetic mean of accepted max wind speed readings within the month.
+-  maxwspd_sd: Numeric. Units: meters per second (m/s). Standard deviation of accepted max wind speed readings within the month.
+-  maxwspd_iqr: Numeric. Units: meters per second (m/s). Interquartile range of accepted max wind speed readings within the month.
+-  wdir_nValid: Integer. Count of wind direction readings within the month that were valid (not rejected due to QA/QC). These aggregations may not be meaningful. Generally for wdir: average wind direction measured in degrees true North as of April 1, 2008. Prior to April 1, 2008 wind direction was measured with no correction for magnetic declination. See Reserve metadata for exact date of shift to true North. 
+-  wdir_min: Numeric. Units: degrees. Minimum of accepted wind direction readings within the month.
+-  wdir_median: Numeric. Units: degrees. Median of accepted wind direction readings within the month.
+-  wdir_max: Numeric. Units: degrees. Maximum of accepted wind direction readings within the month.
+-  wdir_mean: Numeric. Units: degrees. Arithmetic mean of accepted wind direction readings within the month.
+-  wdir_sd: Numeric. Units: degrees. Standard deviation of accepted wind direction readings within the month.
+-  wdir_iqr: Numeric. Units: degrees. Interquartile range of accepted wind direction readings within the month.
+-  totprcp_nValid: Integer. Count of total precipitation readings within the month that were valid (not rejected due to QA/QC).
+-  totprcp_total: Numeric. Units: millimeters (mm). Monthly total amount of precipitation.  
+-  dailyPAR_nValid: Integer. Count of daily Photosynthetically Active Radiation (PAR) values within the month that were valid (not rejected due to QA/QC). 15-minute instrument readings for PAR are the sum of 5-second readings during each 15-minute period. For this aggregation, values were first summed at the daily level; then nValid, min, median, max, mean, sd, and iqr were calculated on the daily totals. Units: millimoles per square meter (mmol/(m^2)); total flux over each 24-hour period. 
+-  dailyPAR_min: Numeric. Units: millimoles per square meter (mmol/(m^2)). Minimum of accepted daily PAR values within the month.
+-  dailyPAR_median: Numeric. Units: millimoles per square meter (mmol/(m^2)). Median of accepted daily PAR values within the month.
+-  dailyPAR_max: Numeric. Units: millimoles per square meter (mmol/(m^2)). Maximum of accepted daily PAR values within the month.
+-  dailyPAR_mean: Numeric. Units: millimoles per square meter (mmol/(m^2)). Arithmetic mean of accepted daily PAR values within the month.
+-  dailyPAR_sd: Numeric. Units: millimoles per square meter (mmol/(m^2)). Standard deviation of accepted daily PAR values within the month.
+-  dailyPAR_iqr: Numeric. Units: millimoles per square meter (mmol/(m^2)). Interquartile Range of accepted daily PAR values within the month.
+
+*******************************
+*******************************
+
+SWMP_monthlyNUT.csv and .RData
+-------------------------------
+Nutrient data, aggregated by month from replicate monthly grab samples, across 156 stations
+28,693 rows, 15 columns
+-------------------------------
+Variables and definitions:  
+-  station: Character. 8-letter station code. First 3 letters represent the individual Reserve; next two letters identify the station within the reserve; last three letters are "nut" to denote nutrient data.   
+-  year: Integer. 4-digit year (e.g. "2002").    
+-  month: Integer. numeric month (e.g. "1" for January).   
+-  po4f: Numeric. Units: milligrams per Liter (mg/L) as P. Dissolved orthophosphate (PO4). 
+-  nh4f: Numeric. Units: milligrams per Liter (mg/L) as N. Dissolved ammonium (NH4).
+-  no2f: Numeric. Units: milligrams per Liter (mg/L) as N. Dissolved nitrite (NO2).
+-  no3f: Numeric. Units: milligrams per Liter (mg/L) as N. Dissolved nitrate (NO3).
+-  no23f: Numeric. Units: milligrams per Liter (mg/L) as N. Dissolved nitrite + nitrate (NO2+3).
+-  chla_n: Numeric. Units: micrograms per Liter (ug/L). Chlorophyll a.
+-  po4f_cens: Integer. Indicator of whether at least one po4f value for the month was censored (below detection limit). 0 if not censored; 1 if censored. If a sample was censored, its value was represented by the detection limit in the data. If both replicates were censored, the value in the po4f column is the detection limit, and the value in this column is 1. If only one replicate was censored, the value in the po4f column represents the average of the uncensored value and the detection limit, and the value in this column is 1. If both replicates were uncensored, the value in the po4f column is the true average, and the value in this column is 0.
+-  nh4f_cens: Integer. Indicator of whether at least one nh4f value was censored (below detection limit). 0 if not censored; 1 if censored. If both replicates were censored, the value in the nh4f column is the detection limit, and the value in this column is 1. If only one replicate was censored, the value in the nh4f column represents the average of the uncensored value and the detection limit, and the value in this column is 1. If both replicates were uncensored, the value in the nh4f column is the true average, and the value in this column is 0.
+-  no2f_cens: Integer. Indicator of whether at least one no2f value was censored (below detection limit). 0 if not censored; 1 if censored. If censored, the value in the no2f column represents the detection limit. If both replicates were censored, the value in the no2f column is the detection limit, and the value in this column is 1. If only one replicate was censored, the value in the no2f column represents the average of the uncensored value and the detection limit, and the value in this column is 1. If both replicates were uncensored, the value in the no2f column is the true average, and the value in this column is 0.
+-  no3f_cens: Integer. Indicator of whether at least one no3f value was censored (below detection limit). 0 if not censored; 1 if censored. If censored, the value in the no3f column represents the detection limit. If both replicates were censored, the value in the no3f column is the detection limit, and the value in this column is 1. If only one replicate was censored, the value in the no3f column represents the average of the uncensored value and the detection limit, and the value in this column is 1. If both replicates were uncensored, the value in the no3f column is the true average, and the value in this column is 0.
+-  no23f_cens: Integer. Indicator of whether at least one no23f value was censored (below detection limit). 0 if not censored; 1 if censored. If censored, the value in the no23f column represents the detection limit. If both replicates were censored, the value in the no23f column is the detection limit, and the value in this column is 1. If only one replicate was censored, the value in the no23f column represents the average of the uncensored value and the detection limit, and the value in this column is 1. If both replicates were uncensored, the value in the no23f column is the true average, and the value in this column is 0.
+-  chla_n_cens: Integer. Indicator of whether at least one chla_n value was censored (below detection limit). 0 if not censored; 1 if censored. If censored, the value in the chla_n column represents the detection limit. If both replicates were censored, the value in the chla_n column is the detection limit, and the value in this column is 1. If only one replicate was censored, the value in the chla_n column represents the average of the uncensored value and the detection limit, and the value in this column is 1. If both replicates were uncensored, the value in the chla_n column is the true average, and the value in this column is 0.
+
+
+*******************************
+*******************************
+
+
+SWMP_monthlyWQ.csv and .RData
+-------------------------------
+Water Quality data, aggregated by month from 15-minute instrument readings, across 154 stations
+27,605 rows, 84 columns
+-------------------------------
+Variables and definitions:  
+-  station: Character. 7-letter station code. First 3 letters represent the individual Reserve; next two letters identify the station within the reserve; last two letters are "wq" to denote water quality data.   
+-  year: Integer. 4-digit year (e.g. "2002").    
+-  month: Integer. numeric month (e.g. "1" for January).   
+-  temp_nValid: Integer. Count of water temperature readings within the month that were valid (not rejected due to QA/QC).
+-  temp_min: Numeric. Units: degrees Celsius (C). Minimum of accepted water temperature readings within the month.
+-  temp_median: Numeric. Units: degrees Celsius (C). Median of accepted water temperature readings within the month.
+-  temp_max: Numeric. Units: degrees Celsius (C). Maximum of accepted water temperature readings within the month.
+-  temp_mean: Numeric. Units: degrees Celsius (C). Arithmetic mean of accepted water temperature readings within the month.
+-  temp_sd: Numeric. Units: degrees Celsius (C). Standard deviation of accepted water temperature readings within the month.
+-  temp_iqr: Numeric. Units: degrees Celsius (C). Interquartile range of accepted water temperature readings within the month.
+-  spcond_nValid: Integer. Count of Specific Conductance readings within the month that were valid (not rejected due to QA/QC).
+-  spcond_min: Numeric. Units: milli-Siemens per centimeter (mS/cm). Minimum of accepted specific conductance readings within the month.
+-  spcond_median: Numeric. Units: milli-Siemens per centimeter (mS/cm). Median of accepted specific conductance readings within the month.
+-  spcond_max: Numeric. Units: milli-Siemens per centimeter (mS/cm). Maximum of accepted specific conductance readings within the month.
+-  spcond_mean: Numeric. Units: milli-Siemens per centimeter (mS/cm). Arithmetic mean of accepted specific conductance readings within the month.
+-  spcond_sd: Numeric. Units: milli-Siemens per centimeter (mS/cm). Standard deviation of accepted specific conductance readings within the month.
+-  spcond_iqr: Numeric. Units: milli-Siemens per centimeter (mS/cm). Interquartile range of accepted specific conductance readings within the month.
+-  sal_nValid: Integer. Count of Salinity readings within the month that were valid (not rejected due to QA/QC).
+-  sal_min: Numeric. Units: practical salinity units (psu). Minimum of accepted salinity readings within the month.
+-  sal_median: Numeric. Units: practical salinity units (psu). Median of accepted salinity readings within the month.
+-  sal_max: Numeric. Units: practical salinity units (psu). Maximum of accepted salinity readings within the month.
+-  sal_mean: Numeric. Units: practical salinity units (psu). Arithmetic mean of accepted salinity readings within the month.
+-  sal_sd: Numeric. Units: practical salinity units (psu). Standard deviation of accepted salinity readings within the month.
+-  sal_iqr: Numeric. Units: practical salinity units (psu). Interquartile range of accepted salinity readings within the month.
+-  do_pct_nValid: Integer. Count of Dissolved Oxygen percent saturation (DO%) readings within the month that were valid (not rejected due to QA/QC).
+-  do_pct_min: Numeric. Units: percent saturation (%). Minimum of accepted DO% readings within the month.
+-  do_pct_median: Numeric. Units: percent saturation (%). Median of accepted DO% readings within the month.
+-  do_pct_max: Numeric. Units: percent saturation (%). Maximum of accepted DO% readings within the month.
+-  do_pct_mean: Numeric. Units: percent saturation (%). Arithmetic mean of accepted DO% readings within the month.
+-  do_pct_sd: Numeric. Units: percent saturation (%). Standard deviation of accepted DO% readings within the month.
+-  do_pct_iqr: Numeric. Units: percent saturation (%). Interquartile range of accepted DO% readings within the month.
+-  do_mgl_nValid: Integer. Count of Dissolved Oxygen concentration (DO mg/L) readings within the month that were valid (not rejected due to QA/QC).
+-  do_mgl_min: Numeric. Units: milligrams per Liter (mg/L). Minimum of accepted DO mg/L readings within the month.
+-  do_mgl_median: Numeric. Units: milligrams per Liter (mg/L). Median of accepted DO mg/L readings within the month.
+-  do_mgl_max: Numeric. Units: milligrams per Liter (mg/L). Maximum of accepted DO mg/L readings within the month.
+-  do_mgl_mean: Numeric. Units: milligrams per Liter (mg/L). Arithmetic mean of accepted DO mg/L readings within the month.
+-  do_mgl_sd: Numeric. Units: milligrams per Liter (mg/L). Standard deviation of accepted DO mg/L readings within the month.
+-  do_mgl_iqr: Numeric. Units: milligrams per Liter (mg/L). Interquartile range of accepted DO mg/L readings within the month.
+-  depth_nValid: Integer. Count of depth readings within the month that were valid (not rejected due to QA/QC). Depth is calculated using pressure, and is not corrected for atmospheric pressure. Depth represents the depth of the instrument's sensor below the water's surface.    
+-  depth_min: Numeric. Units: meters (m). Minimum of accepted depth readings within the month.
+-  depth_median: Numeric. Units: meters (m). Median of accepted depth readings within the month.
+-  depth_max: Numeric. Units: meters (m). Maximum of accepted depth readings within the month.
+-  depth_mean: Numeric. Units: meters (m). Arithmetic mean of accepted depth readings within the month.
+-  depth_sd: Numeric. Units: meters (m). Standard deviation of accepted depth readings within the month.
+-  depth_iqr: Numeric. Units: meters (m). Interquartile range of accepted depth readings within the month.
+-  cdepth_nValid: Integer. Count of corrected depth readings within the month that were valid (not rejected due to QA/QC). Raw depth from the instrument is mathematically corrected for atmospheric pressure using barometric pressure readings from the nearest SWMP weather station. Depth represents the depth of the instrument's sensor below the water's surface.   
+-  cdepth_min: Numeric. Units: meters (m). Minimum of accepted corrected depth readings within the month.
+-  cdepth_median: Numeric. Units: meters (m). Median of accepted corrected depth readings within the month.
+-  cdepth_max: Numeric. Units: meters (m). Maximum of accepted corrected depth readings within the month.
+-  cdepth_mean: Numeric. Units: meters (m). Arithmetic mean of accepted corrected depth readings within the month.
+-  cdepth_sd: Numeric. Units: meters (m). Standard deviation of accepted corrected depth readings within the month.
+-  cdepth_iqr: Numeric. Units: meters (m). Interquartile range of accepted corrected depth readings within the month.
+-  ph_nValid: Integer. Count of pH readings within the month that were valid (not rejected due to QA/QC).  
+-  ph_min: Numeric. Units: standard units. Minimum of accepted pH readings within the month.  
+-  ph_median: Numeric. Units: standard units. Median of accepted pH readings within the month. 
+-  ph_max: Numeric. Units: standard units. Maximum of accepted pH readings within the month. 
+-  ph_mean: Numeric. Units: standard units. Arithmetic mean of accepted pH readings within the month. 
+-  ph_sd: Numeric. Units: standard units. Standard deviation of accepted pH readings within the month. 
+-  ph_iqr: Numeric. Units: standard units. Interquartile range of accepted pH readings within the month. 
+-  turb_nValid: Integer. Count of turbidity readings within the month that were valid (not rejected due to QA/QC).  
+-  turb_min: Numeric. Units: formazin nephelometric units (FNU). Minimum of accepted turbidity readings within the month. 
+-  turb_median: Numeric. Units: formazin nephelometric units (FNU). Median of accepted turbidity readings within the month.  
+-  turb_max: Numeric. Units: formazin nephelometric units (FNU). Maximum of accepted turbidity readings within the month. 
+-  turb_mean: Numeric. Units: formazin nephelometric units (FNU). Arithmetic mean of accepted turbidity readings within the month. 
+-  turb_sd: Numeric. Units: formazin nephelometric units (FNU). Standard deviation of accepted turbidity readings within the month. 
+-  turb_iqr: Numeric. Units: formazin nephelometric units (FNU). Interquartile range of accepted turbidity readings within the month. 
+-  doLessThan2_nValid: Integer. Count of Dissolved Oxygen concentration (DO mg/L) readings within the month that were valid (not rejected due to QA/QC), and could be used to determine how many readings were < 2 mg/L.  
+-  doLessThan2_total: Integer. Count of valid DO mg/L readings within the month that were < 2 mg/L.  
+-  doLessThan5_nValid: Integer. Count of Dissolved Oxygen concentration (DO mg/L) readings within the month that were valid (not rejected due to QA/QC), and could be used to determine how many readings were < 5 mg/L.
+-  doLessThan5_total: Integer. Count of valid DO mg/L readings within the month that were < 5 mg/L.  
+-  level_nValid: Integer. Count of water level readings within the month that were valid (not rejected due to QA/QC). Water level is based on sonde depth, but referenced to the NAVD88 vertical datum.  
+-  level_min: Numeric. Units: meters (m) relative to NAVD88. Minimum of accepted water level readings within the month. 
+-  level_median: Numeric. Units: meters (m) relative to NAVD88. Median of accepted water level readings within the month.  
+-  level_max: Numeric. Units: meters (m) relative to NAVD88. Maximum of accepted water level readings within the month.  
+-  level_mean: Numeric. Units: meters (m) relative to NAVD88. Arithmetic mean of accepted water level readings within the month. 
+-  level_sd: Numeric. Units: meters (m) relative to NAVD88. Standard deviation of accepted water level readings within the month. 
+-  level_iqr: Numeric. Units: meters (m) relative to NAVD88. Interquartile range of accepted water level readings within the month. 
+-  clevel_nValid: Integer. Count of corrected (for atmospheric pressure) water level readings within the month that were valid (not rejected due to QA/QC). Water level is based on sonde depth, but referenced to the NAVD88 vertical datum. Raw depth/level readings from the instrument are mathematically corrected for atmospheric pressure using barometric pressure readings from the nearest SWMP weather station. 
+-  clevel_min: Numeric. Units: meters (m) relative to NAVD88. Minimum of accepted corrected water level readings within the month. 
+-  clevel_median: Numeric. Units: meters (m) relative to NAVD88. Median of accepted corrected water level readings within the month. 
+-  clevel_max: Numeric. Units: meters (m) relative to NAVD88. Maximum of accepted corrected water level readings within the month. 
+-  clevel_mean: Numeric. Units: meters (m) relative to NAVD88. Arithmetic mean of accepted corrected water level readings within the month. 
+-  clevel_sd: Numeric. Units: meters (m) relative to NAVD88. Standard devation of accepted corrected water level readings within the month. 
+-  clevel_iqr: Numeric. Units: meters (m) relative to NAVD88. Interquartile range of accepted corrected water level readings within the month. 
+
