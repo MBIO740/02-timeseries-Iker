@@ -1,7 +1,8 @@
-# 2025Fall_MBIO740
-## MBIO 740: Trends and Seasonality in Time Series Analyses (Topics in Quantitative Biology)
+# 2025Fall_MBIO740: Time Series Analysis
+## Coding exercise 02
+### MBIO 740: Trends and Seasonality in Time Series Analyses (Topics in Quantitative Biology)
 
-
+In this exercise you will run the code 02 TimeSeriesAnalysis.R OR TimeSeriesAnalysis.Rmd
 
 This repository contains scripts, files, and others for the 2025 Fall MBIO 740 Time Series Analysis Course. 
 This course is based on the NSC-Catalyst-SWMP-Synthesis course offered by the University of Wisconsin-Madison (UWM) in Spring of 2024, led by Kait Reinl.
