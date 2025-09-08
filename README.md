@@ -1,7 +1,9 @@
 # 2025Fall_MBIO740
 ## MBIO 740: Trends and Seasonality in Time Series Analyses (Topics in Quantitative Biology)
 
-Scripts, files, and others for the 2025 Fall MBIO 740 Time Series Analysis Course. 
+
+
+This repository contains scripts, files, and others for the 2025 Fall MBIO 740 Time Series Analysis Course. 
 This course is based on the NSC-Catalyst-SWMP-Synthesis course offered by the University of Wisconsin-Madison (UWM) in Spring of 2024, led by Kait Reinl.
 For the Fall of 2025 at University of Hawaii at Manoa (UHM), course materials have been adapted to a 2 credit, seminar-style course by Shimi Rii and Veronica Gibson of Heeia NERR.
 
