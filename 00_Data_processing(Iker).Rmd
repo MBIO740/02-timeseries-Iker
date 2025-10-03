@@ -1,0 +1,62 @@
+---
+title: "00_data_processing"
+Project: "NSC SWMP Synthesis Catalyst Class"
+author: "Dr. Kait Reinl; kreinl@wisc.edu; adapted to RMD by Veronica Gibson"
+date: "2025-08-14"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+pacman::p_load(here, dplyr, reshape2, ggplot2)
+```
+
+## Data Processing
+
+Data originated from NERRS CDMO: <https://cdmo.baruch.sc.edu/> and compiled into csvs using code from <https://github.com/Lake-Superior-Reserve/WQ_SWMP_Synthesis/tree/main/R/Data_processing>
+
+This repo is currently private until analyses are complete, but will be made public after publication. This code shows how data was split for each Reserve from the compiled .csvs obstained using the repo above.
+
+```{r Load Data from within your project files}
+#Load data from within your project files
+WQ_all<-read.csv("Data/SWMP_monthlyWQ.csv")
+NUT_all<-read.csv("Data/SWMP_monthlyNUT.csv")
+MET_all<-read.csv("Data/SWMP_monthlyMET.csv")
+```
+
+Split data by reserve:
+
+```{r create reserve data frames}
+#Split data for each reserve into individual data frames
+wq_hee <- WQ_all[grep("^hee", WQ_all$station), ]
+wq_gtm <- WQ_all[grep("^gtm", WQ_all$station), ]
+wq_sos <- WQ_all[grep("^sos", WQ_all$station), ]
+
+nut_hee <- NUT_all[grep("^hee", NUT_all$station), ]
+nut_gtm <- NUT_all[grep("^gtm", NUT_all$station), ]
+nut_sos <- NUT_all[grep("^sos", NUT_all$station), ]
+
+met_hee <- MET_all[grep("^hee", MET_all$station), ]
+met_gtm <- MET_all[grep("^gtm", MET_all$station), ]
+met_sos <- MET_all[grep("^sos", MET_all$station), ]
+
+```
+
+Save all of these to .csv files
+
+```{r save csv}
+
+write.csv(wq_hee,"Data/wq_hee.csv")
+write.csv(wq_gtm,"Data/wq_gtm.csv")
+write.csv(wq_sos,"Data/wq_sos.csv")
+
+write.csv(nut_hee,"Data/nut_hee.csv")
+write.csv(nut_gtm,"Data/nut_gtm.csv")
+write.csv(nut_sos,"Data/nut_sos.csv")
+
+write.csv(met_hee,"Data/met_hee.csv")
+write.csv(met_gtm,"Data/met_gtm.csv")
+write.csv(met_sos,"Data/met_sos.csv")
+
+
+```
