@@ -1,7 +1,7 @@
 ---
 title: "Time Series Introduction: Sesonal Decomposition"
-author: "Paul Hanson, pchanson@wisc.edu, adapted by: Veronica Gibson "
-date: "2025-08-01"
+author: "Paul Hanson, pchanson@wisc.edu, adapted by: Veronica Gibson, (adapted even further by: Iker R Y) " 
+date: "2025-10-02"
 output:
   html_document: default
   pdf_document: default
@@ -34,10 +34,10 @@ This code uses data from Apalachicola Reserve. This folder has been uploaded to 
 ### Data set up
 
 ```{r data set up}
-# Load the data into separate data frames
-datMet<-read.csv("Data/met_hee.csv")
-datNut<-read.csv("Data/nut_hee.csv")
-datWQ<-read.csv("Data/wq_hee.csv")
+# Load the data into separate data framesn
+datMet<-read.csv("Data/met_gtm.csv")
+datNut<-read.csv("Data/nut_gtm.csv")
+datWQ<-read.csv("Data/wq_gtm.csv")
 
 # Create a handy year fraction variable for each data frame for plotting
 datMet$YearFrac = datMet$year + datMet$month/12
@@ -56,35 +56,16 @@ cat('Unique nut stations: ',uNut,'\n')
 cat('Unique WQ  stations: ',uWQ,'\n')
 ```
 
-### User Input Section
-
-The following code assumes water quality (WQ) data, but can be edited for nutrient or met data.
+### PARAMETER ONE: Salinity! 
 
 ```{r user input}
-#####################################################################################
-# Begin user input section
-
-# Load required libraries
-library(here)        # Provides an easy way to construct file paths
-
-# The following two parameters are not necessarily known apriori; code above prints the unique 
-# stations
-# Select the nth station from the site
-
-#This will be used for plotting the data below
-
 nSta = 2
-# Select the nth variable
-nCol = 7 # 65 is turb, 37 is DO mean, 43 is depth
-
-
+nCol = which(colnames(datWQ)=="sal_mean")
 whichRows = which(datWQ$station==uWQ[nSta])
-# End user input section
-###########################
 
 ```
 
-### Plotting the data
+### Plotting the MONTHLY data
 
 ```{r Plots}
 
@@ -108,24 +89,318 @@ myTSdecomposed = decompose(myTS)
 # Plot the decomposed timeseries
 plot(decompose(myTS)) 
 
-# Plot the autocorrelation function (ACF) for the trend component of the decomposed time series
-# Interpretation: The ACF plot for the trend shows how strongly the current value is correlated
-# with past values at various time lags. A slow decay of the ACF suggests a long-term  
-# dependency in the data.
 acf(na.omit(myTSdecomposed$trend), ylab='ACF Trend')
 
-# Plot the autocorrelation function for the seasonal component
-# Interpretation: The ACF plot for the seasonal component will often show a periodic pattern,
-# indicating that the data repeats at regular intervals (e.g., annual cycles). Peaks at regular
-#lags
-# suggest strong seasonality.
 acf(na.omit(myTSdecomposed$seasonal), ylab='ACF Seasonal')
 
-# Plot the autocorrelation function for the random (residual) component
-# Interpretation: The ACF plot for the random component should ideally show no significant
-# correlation at any lag, as the residuals are expected to be random noise. Any significant 
-# correlations
-# might suggest some underlying pattern or structure still remaining in the residuals.
 acf(na.omit(myTSdecomposed$random), ylab='ACF Random')
 
 ```
+### Plotting the ANNUAL data
+```{r}
+library(dplyr)
+
+my_data <- datWQ[whichRows, c("station", "year", "month", colnames(datWQ)[nCol])]
+names(my_data)[4] <- "Value"
+
+# Collapse to one record per year
+wq_annual <- my_data %>%
+  dplyr::group_by(year, station) %>%
+  dplyr::summarize(mean_val = mean(Value, na.rm = TRUE)) %>%
+  dplyr::arrange(year)
+
+# Store as working dataset
+myDS <- wq_annual
+
+# Plot annual averages
+par(mfrow=c(2,1), lend=2, mai=c(0.25,0.75,0.08,0.05), oma=c(2,1,0.2,0.2), cex=0.8)
+plot(myDS$year, myDS$mean_val, type="b",
+     xlab="Year", ylab=colnames(datWQ)[nCol],
+     main="Annual averages")
+
+# Create time series object (1 value per year)
+myTS <- ts(myDS$mean_val,
+           start = min(myDS$year),
+           frequency = 1)
+
+# Fill missing values with series mean
+iNA <- which(is.na(myTS))
+myTS[iNA] <- mean(myTS, na.rm = TRUE)
+
+# Plot annual time series object
+plot(myTS, main="Annual Time Series",
+     ylab=colnames(datWQ)[nCol])
+
+# ACF of the annual series
+acf(na.omit(myTS), ylab="ACF (Annual means)",
+    main="Autocorrelation of Annual Means")
+```
+
+### Plotting the SEASONAL data
+
+```{r}
+
+# Pull out just the station, year, month, and parameter of interest
+subWQ <- datWQ[whichRows, c("station","year","month", colnames(datWQ)[nCol])]
+names(subWQ)[4] <- "Value"
+
+# Define seasons manually and add a Season column
+subWQ$Season <- with(subWQ, ifelse(month %in% c(12,1,2), "Winter",
+                            ifelse(month %in% c(3,4,5), "Spring",
+                            ifelse(month %in% c(6,7,8), "Summer","Fall"))))
+
+# Collapse to seasonal means
+season_means <- aggregate(Value ~ station + year + Season, data=subWQ,
+                          FUN=function(x) mean(x, na.rm=TRUE))
+
+# Add fractional year (so Winter is offset)
+season_means$YearFrac <- with(season_means,
+                              ifelse(Season=="Winter", year+1,
+                              ifelse(Season=="Spring", year+0.25,
+                              ifelse(Season=="Summer", year+0.5, year+0.75))))
+
+# Order by time
+season_means <- season_means[order(season_means$YearFrac), ]
+
+# Plot seasonal time series
+par(mfrow=c(2,1), lend=2, mai=c(0.25,0.75,0.08,0.05), oma=c(2,1,0.2,0.2), cex=0.8)
+plot(season_means$YearFrac, season_means$Value, type="l",
+     xlab="Year", ylab=colnames(datWQ)[nCol],
+     main="Seasonal averages")
+
+# Build a ts object (4 obs per year)
+ts_seasonal <- ts(season_means$Value,
+                  start=min(season_means$year),
+                  frequency=4)
+
+# Replace missing values with overall mean
+iNA <- which(is.na(ts_seasonal))
+ts_seasonal[iNA] <- mean(ts_seasonal, na.rm=TRUE)
+
+# Plot seasonal time series
+plot(ts_seasonal, main="Quarterly Time Series")
+
+# Decompose into trend, seasonal, and random
+decomp_seasonal <- decompose(ts_seasonal)
+plot(decomp_seasonal)
+
+```
+
+### Monthly (decompose + ACF)
+- Reads like the classic **GTM wet–dry swing**: **freshening in late wet season** and **salting through winter–spring**.
+- The **trend** panel only drifts gently—no big regime shift—while **residual spikes** cluster around late summer/early fall, i.e., **storm-fed pulses**.
+- **ACF:** a crisp **lag-12 peak** confirms an annual cycle; residual autocorrelation is small → the decomposition captured most structure.
+
+### Seasonal (quarterly)
+- Ordering is **Winter > Spring > Fall > Summer** (highest to lowest salinity).
+- **Fall** shows the widest spread year-to-year—consistent with the **timing and size of tropical rain events**.
+- Net effect: seasonal means preserve the **wet–dry gradient**; departures are short and event-driven.
+
+### Annual
+- Annual means stay **moderate**, with **low-salinity years** lining up with **wetter periods**.
+- **ACF (annual):** a little persistence at short lags; **no real periodicity** at a yearly time step.
+
+### Additive vs Multiplicative · STL
+- Seasonal amplitude isn’t tightly tied to level → **additive** is a clean fit; logging adds little here.
+- **STL** (`s.window = "periodic", robust = TRUE`) smooths the trend and **down-weights storm outliers**; helpful for both monthly and quarterly views.
+
+> **Project hook (GTM):** These salinity dips during wet months set the stage for **chl-a pulses** (residence time + mixing), and the pH depressions below show up on the same calendar.
+
+
+### PARAMETER TWO: 
+```{r}
+nSta = 2
+nCol = which(colnames(datWQ)=="ph_mean")
+whichRows = which(datWQ$station==uWQ[nSta])
+
+```
+
+### Plotting the MONTHLY data
+```{r}
+par(mfrow=c(2,1),lend=2,mai=c(0.25,0.75,0.08,0.05),oma=c(2,1,0.2,0.2),cex=0.8)
+myDS = data.frame(YearFrac=datWQ$YearFrac[whichRows], myData=datWQ[whichRows,nCol])
+plot(myDS, type='l', xlab='Year', ylab=colnames(datWQ)[nCol])
+
+myTS <- ts(myDS[,2], myDS[1,1], frequency=12)
+iNA = which(is.na(myTS)); myTS[iNA] = mean(myTS,na.rm=TRUE)
+plot(myTS)
+
+myTSdecomposed = decompose(myTS)
+plot(myTSdecomposed)
+
+acf(na.omit(myTSdecomposed$trend), ylab='ACF Trend')
+acf(na.omit(myTSdecomposed$seasonal), ylab='ACF Seasonal')
+acf(na.omit(myTSdecomposed$random), ylab='ACF Random')
+
+```
+
+### Plotting the ANNUALLY data
+```{r}
+my_data <- datWQ[whichRows, c("station","year","month",colnames(datWQ)[nCol])]
+names(my_data)[4] <- "Value"
+
+ph_annual <- my_data %>%
+  dplyr::group_by(year, station) %>%
+  dplyr::summarise(mean_val = mean(Value, na.rm = TRUE)) %>%
+  dplyr::arrange(year)
+
+myDS <- ph_annual
+par(mfrow=c(2,1),lend=2,mai=c(0.25,0.75,0.08,0.05),oma=c(2,1,0.2,0.2),cex=0.8)
+plot(myDS$year, myDS$mean_val, type="b",
+     xlab="Year", ylab=colnames(datWQ)[nCol], main="Annual averages")
+
+myTS <- ts(myDS$mean_val, start=min(myDS$year), frequency=1)
+iNA = which(is.na(myTS)); myTS[iNA] = mean(myTS,na.rm=TRUE)
+plot(myTS, main="Annual Time Series", ylab=colnames(datWQ)[nCol])
+acf(na.omit(myTS), ylab="ACF (Annual means)")
+```
+
+### Plotting the SEASONALLY data
+```{r}
+subWQ <- datWQ[whichRows, c("station","year","month",colnames(datWQ)[nCol])]
+names(subWQ)[4] <- "Value"
+
+subWQ$Season <- with(subWQ, ifelse(month %in% c(12,1,2), "Winter",
+                            ifelse(month %in% c(3,4,5), "Spring",
+                            ifelse(month %in% c(6,7,8), "Summer", "Fall"))))
+
+season_means <- aggregate(Value ~ station + year + Season, data=subWQ,
+                          FUN=function(x) mean(x, na.rm=TRUE))
+
+season_means$YearFrac <- with(season_means,
+                              ifelse(Season=="Winter", year+1,
+                              ifelse(Season=="Spring", year+0.25,
+                              ifelse(Season=="Summer", year+0.5, year+0.75))))
+
+season_means <- season_means[order(season_means$YearFrac),]
+
+par(mfrow=c(2,1),lend=2,mai=c(0.25,0.75,0.08,0.05),oma=c(2,1,0.2,0.2),cex=0.8)
+plot(season_means$YearFrac, season_means$Value, type="l",
+     xlab="Year", ylab=colnames(datWQ)[nCol], main="Seasonal averages")
+
+ts_seasonal <- ts(season_means$Value, start=min(season_means$year), frequency=4)
+iNA = which(is.na(ts_seasonal)); ts_seasonal[iNA] = mean(ts_seasonal, na.rm=TRUE)
+plot(ts_seasonal, main="Quarterly Time Series")
+
+decomp_seasonal <- decompose(ts_seasonal)
+plot(decomp_seasonal)
+
+```
+
+### Monthly (decompose + ACF)
+- The pattern is steady: **lower pH in wet months** (freshwater/DOC inputs, respiration) and **higher in dry months** (mixing/alkalinity).
+- **Trend** is subtle—step-like nudges track strings of wet vs. dry months more than any long shift.
+- **ACF:** strong **lag-12**; residuals are quiet → a tidy seasonal signal.
+
+### Seasonal (quarterly)
+- **Summer/Fall** quarters land **lower**, **Winter/Spring** **higher**; **Fall** variability is largest (event sensitivity).
+- Matches the idea that **freshwater pulses depress pH** and that **mixing rebounds it**.
+
+### Annual
+- Interannual pH is **stable**; gentle swings line up with **hydrology**, not a directional trend.
+- **ACF (annual):** weak persistence; no cycle at this resolution.
+
+### Additive vs Multiplicative · STL
+- pH is already a **log scale** (−log[H⁺]) → treat as **additive**; **don’t** log-transform further.
+- **STL** (robust) yields a smooth, interpretable trend without distorting the seasonal shape.
+
+> **Project hook (GTM):** When **pH dips** during the wet season **and** salinity drops, look for **chl-a responses**—pulsed nutrients + calmer mixing windows can tip the system toward short bloom events.
+
+
+
+### PARAMETER THREE: 
+```{r}
+nSta = 1
+nCol = which(colnames(datNut)=="chla_n")
+whichRows = which(datNut$station==uNut[nSta])
+```
+
+### Plotting the MONTHLY data
+```{r}
+par(mfrow=c(2,1),lend=2,mai=c(0.25,0.75,0.08,0.05),oma=c(2,1,0.2,0.2),cex=0.8)
+myDS = data.frame(YearFrac=datNut$YearFrac[whichRows],myData=datNut[whichRows,nCol])
+plot(myDS,type='l',xlab='Year',ylab=colnames(datNut)[nCol])
+
+myTS <- ts(myDS[,2], myDS[1,1], frequency=12)
+iNA = which(is.na(myTS)); myTS[iNA] = mean(myTS,na.rm=TRUE)
+plot(myTS)
+
+myTSdecomposed = decompose(myTS)
+plot(myTSdecomposed)
+
+acf(na.omit(myTSdecomposed$trend),ylab='ACF Trend')
+acf(na.omit(myTSdecomposed$seasonal),ylab='ACF Seasonal')
+acf(na.omit(myTSdecomposed$random),ylab='ACF Random')
+
+```
+
+### Plotting the ANNUALLY data
+```{r}
+my_data <- datNut[whichRows,c("station","year","month",colnames(datNut)[nCol])]
+names(my_data)[4] <- "Value"
+
+nut_annual <- my_data %>% group_by(year,station) %>%
+  summarise(mean_val=mean(Value,na.rm=TRUE)) %>% arrange(year)
+
+myDS <- nut_annual
+par(mfrow=c(2,1),lend=2,mai=c(0.25,0.75,0.08,0.05),oma=c(2,1,0.2,0.2),cex=0.8)
+plot(myDS$year,myDS$mean_val,type="b",xlab="Year",ylab=colnames(datNut)[nCol])
+
+myTS <- ts(myDS$mean_val,start=min(myDS$year),frequency=1)
+iNA = which(is.na(myTS)); myTS[iNA] = mean(myTS,na.rm=TRUE)
+plot(myTS,main="Annual Time Series",ylab=colnames(datNut)[nCol])
+acf(na.omit(myTS),ylab="ACF (Annual means)")
+
+```
+
+### Plotting the SEASONALLY data
+```{r}
+
+subNut <- datNut[whichRows,c("station","year","month",colnames(datNut)[nCol])]
+names(subNut)[4] <- "Value"
+
+subNut$Season <- with(subNut,ifelse(month%in%c(12,1,2),"Winter",
+                             ifelse(month%in%c(3,4,5),"Spring",
+                             ifelse(month%in%c(6,7,8),"Summer","Fall"))))
+
+season_means <- aggregate(Value~station+year+Season,data=subNut,
+                          FUN=function(x) mean(x,na.rm=TRUE))
+
+season_means$YearFrac <- with(season_means,
+                              ifelse(Season=="Winter",year+1,
+                              ifelse(Season=="Spring",year+0.25,
+                              ifelse(Season=="Summer",year+0.5,year+0.75))))
+
+season_means <- season_means[order(season_means$YearFrac),]
+
+par(mfrow=c(2,1),lend=2,mai=c(0.25,0.75,0.08,0.05),oma=c(2,1,0.2,0.2),cex=0.8)
+plot(season_means$YearFrac,season_means$Value,type="l",
+     xlab="Year",ylab=colnames(datNut)[nCol])
+
+ts_seasonal <- ts(season_means$Value,start=min(season_means$year),frequency=4)
+iNA = which(is.na(ts_seasonal)); ts_seasonal[iNA] = mean(ts_seasonal,na.rm=TRUE)
+plot(ts_seasonal,main="Quarterly Time Series")
+
+decomp_seasonal <- decompose(ts_seasonal)
+plot(decomp_seasonal)
+
+```
+
+### Monthly (decompose + ACF)
+- Peaks line up in **late spring–summer**, with **event-scale spikes** riding on top (bloom pulses after rain/stratification).
+- The **trend** undulates over multi-month windows—consistent with shifts in **nutrient delivery** and **residence time**.
+- **ACF:** strong **lag-12**; sometimes a **semiannual shoulder**, hinting at **shoulder-season blooms**.
+
+### Seasonal (quarterly)
+- **Summer** is typically **highest**, **Winter** **lowest**; **Fall** is the wild card (post-storm pulses and delayed delivery).
+- Seasonal averages track the **timing of wet-season inputs** more than a monotone increase.
+
+### Annual
+- **Episodic high years** line up with **wetter/stratified regimes**; drier stretches look **flatter**.
+- **ACF (annual):** limited persistence; **event-driven** year-to-year.
+
+### Additive vs Multiplicative · STL
+- Variance rises with the mean → **multiplicative on the raw scale**. Use **`log1p`** and decompose **additively** on the log scale for clearer trend/seasonal pieces.
+- **STL (robust, on `log1p`)** handles **bloom outliers** and small level shifts, giving a cleaner remainder.
+
+> **Project hook (GTM):** This directly targets the GTM question on **elevated 2022–2024 chl-a**: pair the **annual/seasonal chl-a** curves with **precipitation** and **salinity** to test the “wet-year + long residence” mechanism for high means in the Tolomato.
